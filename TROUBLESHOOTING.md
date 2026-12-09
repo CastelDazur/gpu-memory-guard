@@ -175,4 +175,3 @@ That will usually be enough to diagnose remotely.
 
 - [README.md](README.md) for basic CLI usage
 - [MODEL_COMPATIBILITY.md](MODEL_COMPATIBILITY.md) for sizing reference tables
-- [examples/](examples/) for runtime-specific wrappers
