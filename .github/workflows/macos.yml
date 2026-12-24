@@ -1,0 +1,30 @@
+name: macos
+
+# Separate from test.yml: GitHub often has no free macOS runner,
+# and that must not fail the main check.
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.14"]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install pytest
+      - run: python -m pytest -v
+      - name: Package builds and installs
+        run: |
+          python -m pip install .
+          gpu-guard --help
